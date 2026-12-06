@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Apocalypse: Hard Mode | Vivan's Logiscool Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations and subtle terminal effects */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+            50% { box-shadow: 0 0 28px rgba(16, 185, 129, 0.45); }
+        }
+        .glow-card {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+        .scanline-bg {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Custom scrollbar for terminal */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 8px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 8px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 scanline-bg">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl" role="img" aria-label="Zombie">🧟</span>
+                    <div>
+                        <span class="font-extrabold tracking-tight text-white text-sm sm:text-base block leading-none">ZOMBIE APOCALYPSE</span>
+                        <span class="text-xs font-mono text-emerald-400">BY VIVAN • LOGISCOOL</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-emerald-400 transition-colors">Overview</a>
+                    <a href="#how-to-play" class="hover:text-emerald-400 transition-colors">How to Play</a>
+                    <a href="#play-demo" class="hover:text-emerald-400 transition-colors">Play Live</a>
+                    <a href="#code-concepts" class="hover:text-emerald-400 transition-colors">Python Code</a>
+                </div>
+                <a href="#play-demo" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                    🎮 Play Game
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero / Title Section -->
+    <header class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Logiscool Creator Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Created by Vivan &nbsp;|&nbsp; Logiscool Python Project</span>
+            </div>
+
+            <!-- Main Game Title -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4">
+                ZOMBIE APOCALYPSE
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 mt-1">
+                    HARD MODE
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                A thrilling turn-based survival strategy game coded in Python! Manage scarce supplies, make risky tactical decisions, and outlast a relentless zombie horde for 10 days.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#play-demo" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+                    ▶ Launch Live Simulator
+                </a>
+                <a href="#how-to-play" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-base transition-all">
+                    📖 Learn the Rules
+                </a>
+            </div>
+
+            <!-- Decorative Terminal Banner Preview -->
+            <div class="mt-12 max-w-lg mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-4 font-mono text-xs sm:text-sm text-emerald-400 shadow-2xl">
+                <div class="flex items-center gap-1.5 mb-2 pb-2 border-b border-slate-800">
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 text-slate-500 text-xs">python3 zombie_apocalypse.py</span>
+                </div>
+                <pre class="leading-snug text-center select-none">================================
+    ZOMBIE APOCALYPSE
+         HARD MODE
+================================</pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Project Overview & Starting Stats -->
+    <section id="overview" class="py-16 sm:py-20 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest font-bold">01 // Mission Briefing</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Project Overview & Starting Kit</h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    In Vivan's game, you are a survivor trapped in a zombie outbreak. Your mission is clear: <strong>survive all 10 days</strong> or <strong>eliminate all 8 zombies</strong> before your health drops to zero!
+                </p>
+            </div>
+
+            <!-- Starting Resources Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+                <!-- Health -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-rose-500/50 transition-all">
+                    <div class="text-3xl mb-2">❤️</div>
+                    <div class="text-2xl font-extrabold text-white">100</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 mt-1">Health</div>
+                    <p class="text-[11px] text-slate-400 mt-1">Max cap: 100</p>
+                </div>
+
+                <!-- Ammo -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-amber-500/50 transition-all">
+                    <div class="text-3xl mb-2">🔫</div>
+                    <div class="text-2xl font-extrabold text-white">15</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mt-1">Ammo</div>
+                    <p class="text-[11px] text-slate-400 mt-1">1 bullet / shot</p>
+                </div>
+
+                <!-- Food -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-orange-500/50 transition-all">
+                    <div class="text-3xl mb-2">🍖</div>
+                    <div class="text-2xl font-extrabold text-white">2</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-orange-400 mt-1">Food</div>
+                    <p class="text-[11px] text-slate-400 mt-1">Rations</p>
+                </div>
+
+                <!-- Water -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-sky-500/50 transition-all">
+                    <div class="text-3xl mb-2">💧</div>
+                    <div class="text-2xl font-extrabold text-white">2</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mt-1">Water</div>
+                    <p class="text-[11px] text-slate-400 mt-1">Bottles</p>
+                </div>
+
+                <!-- Zombies -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-emerald-500/50 transition-all">
+                    <div class="text-3xl mb-2">🧟</div>
+                    <div class="text-2xl font-extrabold text-white">8</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mt-1">Zombies</div>
+                    <p class="text-[11px] text-slate-400 mt-1">To defeat</p>
+                </div>
+
+                <!-- Days -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-purple-500/50 transition-all">
+                    <div class="text-3xl mb-2">📅</div>
+                    <div class="text-2xl font-extrabold text-white">10</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-purple-400 mt-1">Days</div>
+                    <p class="text-[11px] text-slate-400 mt-1">To survive</p>
+                </div>
+
+                <!-- Score -->
+                <div class="col-span-2 sm:col-span-1 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-center hover:border-yellow-500/50 transition-all">
+                    <div class="text-3xl mb-2">⭐</div>
+                    <div class="text-2xl font-extrabold text-white">0</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-yellow-400 mt-1">Score</div>
+                    <p class="text-[11px] text-slate-400 mt-1">Points earned</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. How to Play & Game Mechanics -->
+    <section id="how-to-play" class="py-16 sm:py-20 border-b border-slate-800/80 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-400 font-mono text-xs uppercase tracking-widest font-bold">02 // Survival Guide</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">How to Play & Daily Actions</h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Each day, you get to choose <strong>1 of 5 strategic actions</strong>. Choose wisely—every action has different risks, rewards, and probabilities!
+                </p>
+            </div>
+
+            <!-- The 5 Action Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Action 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-bold text-sm">CHOICE 1</span>
+                            <span class="text-2xl">💥</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Shoot Zombies</h3>
+                        <p class="text-slate-400 text-sm mb-4">Take aim at the horde to thin their numbers and rack up big points.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm border-t border-slate-800 pt-4">
+                        <li class="flex justify-between text-slate-300"><span>Cost:</span> <span class="font-mono text-amber-400">-1 🔫 Ammo</span></li>
+                        <li class="flex justify-between text-slate-300"><span>80% Hit Chance:</span> <span class="font-mono text-emerald-400">-1 🧟 & +100 ⭐</span></li>
+                        <li class="flex justify-between text-slate-300"><span>20% Miss Chance:</span> <span class="font-mono text-rose-400">Bullet wasted!</span></li>
+                    </ul>
+                </div>
+
+                <!-- Action 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-mono font-bold text-sm">CHOICE 2</span>
+                            <span class="text-2xl">📦</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Search for Supplies</h3>
+                        <p class="text-slate-400 text-sm mb-4">Scavenge abandoned buildings for ammo, food, and clean water.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm border-t border-slate-800 pt-4">
+                        <li class="flex justify-between text-slate-300"><span>Ammo Found:</span> <span class="font-mono text-amber-400">+1 to +4 🔫</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Food & Water:</span> <span class="font-mono text-sky-400">+0 to +2 🍖/💧</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Bonus Points:</span> <span class="font-mono text-emerald-400">+25 ⭐ Score</span></li>
+                    </ul>
+                </div>
+
+                <!-- Action 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-sky-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-mono font-bold text-sm">CHOICE 3</span>
+                            <span class="text-2xl">🍽️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Eat and Drink</h3>
+                        <p class="text-slate-400 text-sm mb-4">Consume a meal and water bottle to heal major battle wounds.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm border-t border-slate-800 pt-4">
+                        <li class="flex justify-between text-slate-300"><span>Requires:</span> <span class="font-mono text-orange-400">1 🍖 & 1 💧</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Health Boost:</span> <span class="font-mono text-emerald-400">+25 ❤️ Health</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Health Limit:</span> <span class="font-mono text-slate-400">Capped at 100</span></li>
+                    </ul>
+                </div>
+
+                <!-- Action 4 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-rose-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-400 font-mono font-bold text-sm">CHOICE 4</span>
+                            <span class="text-2xl">🏃</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Run Away</h3>
+                        <p class="text-slate-400 text-sm mb-4">Sprint for cover! Risky maneuver that can backfire if you trip.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm border-t border-slate-800 pt-4">
+                        <li class="flex justify-between text-slate-300"><span>60% Escape:</span> <span class="font-mono text-emerald-400">Escaped safely!</span></li>
+                        <li class="flex justify-between text-slate-300"><span>40% Ambushed:</span> <span class="font-mono text-rose-400">-5 to -20 ❤️ Damage</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Note:</span> <span class="font-mono text-slate-400">Night attack still happens</span></li>
+                    </ul>
+                </div>
+
+                <!-- Action 5 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-purple-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-purple-500/15 text-purple-400 font-mono font-bold text-sm">CHOICE 5</span>
+                            <span class="text-2xl">🛌</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Rest</h3>
+                        <p class="text-slate-400 text-sm mb-4">Catch your breath in a safe corner without using any supplies.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm border-t border-slate-800 pt-4">
+                        <li class="flex justify-between text-slate-300"><span>Resource Cost:</span> <span class="font-mono text-emerald-400">Free (0 items)</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Health Boost:</span> <span class="font-mono text-emerald-400">+10 ❤️ Health</span></li>
+                        <li class="flex justify-between text-slate-300"><span>Health Limit:</span> <span class="font-mono text-slate-400">Capped at 100</span></li>
+                    </ul>
+                </div>
+
+                <!-- End of Day Danger Warning Card -->
+                <div class="bg-gradient-to-br from-rose-950/60 to-slate-900 border border-rose-500/40 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-rose-500 text-white font-mono font-bold text-xs">HARD MODE RULE</span>
+                            <span class="text-2xl">🌙</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-rose-300 mb-2">Nightly Zombie Attack!</h3>
+                        <p class="text-slate-300 text-sm mb-4">
+                            Why is it called <strong>Hard Mode</strong>? At the end of <em>every single day</em>, if any zombies are still alive and you're standing, they attack!
+                        </p>
+                    </div>
+                    <div class="bg-slate-950/70 rounded-xl p-3 border border-rose-500/30 text-xs font-mono text-rose-300">
+                        ⚠️ Nightly Damage: <span class="font-bold text-white">5 to 20 ❤️</span> every turn until all zombies are defeated!
+                    </div>
+                </div>
+            </div>
+
+            <!-- The 3 Possible Endings -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8">
+                <h3 class="text-xl font-bold text-white mb-6 text-center">🏁 The 3 Possible Game Endings</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+                        <div class="text-2xl mb-2">💀</div>
+                        <h4 class="font-bold text-rose-400 mb-1">1. Game Over</h4>
+                        <p class="text-xs sm:text-sm text-slate-300">Triggered if <code class="text-rose-300 font-mono">health &lt;= 0</code>. The zombies overwhelmed you before Day 10.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+                        <div class="text-2xl mb-2">🏆</div>
+                        <h4 class="font-bold text-emerald-400 mb-1">2. Zombie Slayer Victory</h4>
+                        <p class="text-xs sm:text-sm text-slate-300">Triggered if <code class="text-emerald-300 font-mono">zombies &lt;= 0</code>. You eliminated the entire horde early!</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+                        <div class="text-2xl mb-2">🎖️</div>
+                        <h4 class="font-bold text-amber-400 mb-1">3. 10-Day Survivor Victory</h4>
+                        <p class="text-xs sm:text-sm text-slate-300">Triggered if <code class="text-amber-300 font-mono">day &gt; 10</code> with health above 0. Rescue has arrived!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Playable Demo (Live Web Simulator) -->
+    <section id="play-demo" class="py-16 sm:py-20 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest font-bold">03 // Interactive Arcade</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Play Vivan's Game Live!</h2>
+                <p class="text-slate-300 text-base">
+                    This simulator runs the <strong>exact rules, probabilities, and print messages</strong> from Vivan's Python program right in your browser. Can you beat Hard Mode?
+                </p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-700/80 rounded-3xl p-4 sm:p-8 shadow-2xl glow-card">
+                <!-- Live Status HUD -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-6">
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">DAY</div>
+                        <div id="hud-day" class="text-xl sm:text-2xl font-extrabold text-purple-400 font-mono">1 / 10</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">❤️ HEALTH</div>
+                        <div id="hud-health" class="text-xl sm:text-2xl font-extrabold text-rose-400 font-mono">100</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">🔫 AMMO</div>
+                        <div id="hud-ammo" class="text-xl sm:text-2xl font-extrabold text-amber-400 font-mono">15</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">🍖 / 💧</div>
+                        <div id="hud-supplies" class="text-xl sm:text-2xl font-extrabold text-sky-400 font-mono">2 / 2</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">🧟 ZOMBIES</div>
+                        <div id="hud-zombies" class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono">8</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="text-xs text-slate-400 font-semibold">⭐ SCORE</div>
+                        <div id="hud-score" class="text-xl sm:text-2xl font-extrabold text-yellow-400 font-mono">0</div>
+                    </div>
+                </div>
+
+                <!-- Health Bar Visual -->
+                <div class="w-full bg-slate-950 rounded-full h-3 mb-6 border border-slate-800 overflow-hidden">
+                    <div id="health-bar" class="bg-gradient-to-r from-rose-500 to-emerald-500 h-full transition-all duration-300" style="width: 100%;"></div>
+                </div>
+
+                <!-- Console Output + Controls Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Python Console Screen -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800/80">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span class="font-mono text-xs text-slate-400">VIVAN'S PYTHON CONSOLE OUTPUT</span>
+                                </div>
+                                <button onclick="resetGame()" class="text-xs font-mono text-amber-400 hover:text-amber-300 underline cursor-pointer">
+                                    ↻ Restart Game
+                                </button>
+                            </div>
+                            <div id="console-output" class="terminal-scroll font-mono text-xs sm:text-sm text-emerald-300 space-y-1.5 h-72 sm:h-80 overflow-y-auto pr-2">
+                                <!-- Console lines injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Player Action Buttons (1-5) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-mono uppercase tracking-wider text-slate-400 mb-3">Choose Your Action (1-5):</h3>
+                            <div id="action-buttons" class="space-y-2.5">
+                                <button onclick="takeTurn(1)" class="game-btn w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-500 transition-all flex items-center justify-between group cursor-pointer">
+                                    <div>
+                                        <span class="font-mono font-bold text-emerald-400 mr-2">[1]</span>
+                                        <span class="font-bold text-white group-hover:text-emerald-300">Shoot zombies</span>
+                                        <span class="block text-xs text-slate-400 ml-7">Uses 1 ammo • 80% hit (+100 pts)</span>
+                                    </div>
+                                    <span class="text-xl">🔫</span>
+                                </button>
+
+                                <button onclick="takeTurn(2)" class="game-btn w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500 transition-all flex items-center justify-between group cursor-pointer">
+                                    <div>
+                                        <span class="font-mono font-bold text-amber-400 mr-2">[2]</span>
+                                        <span class="font-bold text-white group-hover:text-amber-300">Search for supplies</span>
+                                        <span class="block text-xs text-slate-400 ml-7">+1–4 ammo, +0–2 food/water (+25 pts)</span>
+                                    </div>
+                                    <span class="text-xl">📦</span>
+                                </button>
+
+                                <button onclick="takeTurn(3)" class="game-btn w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-500 transition-all flex items-center justify-between group cursor-pointer">
+                                    <div>
+                                        <span class="font-mono font-bold text-sky-400 mr-2">[3]</span>
+                                        <span class="font-bold text-white group-hover:text-sky-300">Eat and drink</span>
+                                        <span class="block text-xs text-slate-400 ml-7">Uses 1 food & 1 water • +25 Health</span>
+                                    </div>
+                                    <span class="text-xl">🍖</span>
+                                </button>
+
+                                <button onclick="takeTurn(4)" class="game-btn w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500 transition-all flex items-center justify-between group cursor-pointer">
+                                    <div>
+                                        <span class="font-mono font-bold text-rose-400 mr-2">[4]</span>
+                                        <span class="font-bold text-white group-hover:text-rose-300">Run away</span>
+                                        <span class="block text-xs text-slate-400 ml-7">60% safe escape • 40% extra damage</span>
+                                    </div>
+                                    <span class="text-xl">🏃</span>
+                                </button>
+
+                                <button onclick="takeTurn(5)" class="game-btn w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-purple-500/20 border border-slate-700 hover:border-purple-500 transition-all flex items-center justify-between group cursor-pointer">
+                                    <div>
+                                        <span class="font-mono font-bold text-purple-400 mr-2">[5]</span>
+                                        <span class="font-bold text-white group-hover:text-purple-300">Rest</span>
+                                        <span class="block text-xs text-slate-400 ml-7">Free recovery • +10 Health</span>
+                                    </div>
+                                    <span class="text-xl">🛌</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Play Again Banner (Hidden until game ends) -->
+                        <div id="game-over-panel" class="hidden mt-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-center">
+                            <p id="game-over-summary" class="font-bold text-white text-sm mb-3">Game Finished!</p>
+                            <button onclick="resetGame()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all cursor-pointer">
+                                🔄 Play Another Round
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Under the Hood: Python & Logiscool Concepts Learned -->
+    <section id="code-concepts" class="py-16 sm:py-20 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-purple-400 font-mono text-xs uppercase tracking-widest font-bold">04 // Under the Hood</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Python & Logiscool Concepts Mastered</h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Building <em>Zombie Apocalypse: Hard Mode</em> required combining core computer science concepts into a complete, bug-free game loop.
+                </p>
+            </div>
+
+            <!-- Concepts Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-emerald-400 font-mono text-xs font-bold mb-1">CONCEPT 01</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Variables & Game State</h3>
+                    <p class="text-slate-400 text-sm">Tracked 7 dynamic variables (<code class="text-emerald-300">health</code>, <code class="text-emerald-300">ammo</code>, <code class="text-emerald-300">food</code>, <code class="text-emerald-300">water</code>, <code class="text-emerald-300">zombies</code>, <code class="text-emerald-300">day</code>, <code class="text-emerald-300">score</code>) that update every turn.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-amber-400 font-mono text-xs font-bold mb-1">CONCEPT 02</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Compound <code class="font-mono">while</code> Loops</h3>
+                    <p class="text-slate-400 text-sm">Used <code class="text-amber-300">while health &gt; 0 and day &lt;= 10 and zombies &gt; 0:</code> to keep the game running only while all 3 conditions hold true.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-sky-400 font-mono text-xs font-bold mb-1">CONCEPT 03</div>
+                    <h3 class="text-lg font-bold text-white mb-2"><code class="font-mono">if / elif / else</code> Logic</h3>
+                    <p class="text-slate-400 text-sm">Built nested decision trees to handle player choices, check inventory requirements (like ammo or food), and catch invalid inputs.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-rose-400 font-mono text-xs font-bold mb-1">CONCEPT 04</div>
+                    <h3 class="text-lg font-bold text-white mb-2">The <code class="font-mono">random</code> Module</h3>
+                    <p class="text-slate-400 text-sm">Used <code class="text-rose-300">random.random()</code> for 80% shooting accuracy & 60% escape odds, plus <code class="text-rose-300">random.randint()</code> for loot drops and zombie damage.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-purple-400 font-mono text-xs font-bold mb-1">CONCEPT 05</div>
+                    <h3 class="text-lg font-bold text-white mb-2">User <code class="font-mono">input()</code> Interaction</h3>
+                    <p class="text-slate-400 text-sm">Captured real-time player commands from the terminal with <code class="text-purple-300">input("\nChoose (1-5): ")</code> to drive interactive gameplay.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="text-yellow-400 font-mono text-xs font-bold mb-1">CONCEPT 06</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Smart Clamping with <code class="font-mono">min()</code></h3>
+                    <p class="text-slate-400 text-sm">Used <code class="text-yellow-300">min(100, health + 25)</code> so eating or resting never exceeds the maximum health cap of 100!</p>
+                </div>
+            </div>
+
+            <!-- Full Python Source Code Viewer -->
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-slate-900 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold">PYTHON 3</span>
+                        <span class="font-mono text-sm text-slate-200 font-semibold">zombie_apocalypse_hard_mode.py</span>
+                    </div>
+                    <button id="copy-btn" onclick="copyPythonCode()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-semibold border border-slate-700 transition-all flex items-center gap-2 cursor-pointer">
+                        <span id="copy-icon">📋</span>
+                        <span id="copy-text">Copy Python Code</span>
+                    </button>
+                </div>
+
+                <div class="p-6 overflow-x-auto">
+                    <pre id="python-source" class="font-mono text-xs sm:text-sm leading-relaxed text-slate-200"><code><span class="text-purple-400">import</span> random
+
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"================================"</span>)
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"    ZOMBIE APOCALYPSE"</span>)
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"         HARD MODE"</span>)
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"================================"</span>)
+
+health = <span class="text-emerald-400">100</span>
+ammo = <span class="text-emerald-400">15</span>
+food = <span class="text-emerald-400">2</span>
+water = <span class="text-emerald-400">2</span>
+zombies = <span class="text-emerald-400">8</span>
+day = <span class="text-emerald-400">1</span>
+score = <span class="text-emerald-400">0</span>
+
+<span class="text-purple-400">while</span> health &gt; <span class="text-emerald-400">0</span> <span class="text-purple-400">and</span> day &lt;= <span class="text-emerald-400">10</span> <span class="text-purple-400">and</span> zombies &gt; <span class="text-emerald-400">0</span>:
+
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"\n========== DAY"</span>, day, <span class="text-amber-300">"=========="</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"❤️ Health:"</span>, health)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"🔫 Ammo:"</span>, ammo)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"🍖 Food:"</span>, food)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"💧 Water:"</span>, water)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"🧟 Zombies:"</span>, zombies)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"⭐ Score:"</span>, score)
+
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"\nWhat do you want to do?"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"1. Shoot zombies"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"2. Search for supplies"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"3. Eat and drink"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"4. Run away"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"5. Rest"</span>)
+
+    choice = <span class="text-sky-400">input</span>(<span class="text-amber-300">"\nChoose (1-5): "</span>)
+
+    <span class="text-purple-400">if</span> choice == <span class="text-amber-300">"1"</span>:
+        <span class="text-purple-400">if</span> ammo &gt; <span class="text-emerald-400">0</span>:
+            ammo -= <span class="text-emerald-400">1</span>
+
+            <span class="text-purple-400">if</span> random.random() &lt; <span class="text-emerald-400">0.8</span>:
+                zombies -= <span class="text-emerald-400">1</span>
+                score += <span class="text-emerald-400">100</span>
+                <span class="text-sky-400">print</span>(<span class="text-amber-300">"💥 You killed a zombie!"</span>)
+            <span class="text-purple-400">else</span>:
+                <span class="text-sky-400">print</span>(<span class="text-amber-300">"You missed!"</span>)
+
+        <span class="text-purple-400">else</span>:
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"You have no bullets!"</span>)
+
+    <span class="text-purple-400">elif</span> choice == <span class="text-amber-300">"2"</span>:
+        ammo += random.randint(<span class="text-emerald-400">1</span>, <span class="text-emerald-400">4</span>)
+        food += random.randint(<span class="text-emerald-400">0</span>, <span class="text-emerald-400">2</span>)
+        water += random.randint(<span class="text-emerald-400">0</span>, <span class="text-emerald-400">2</span>)
+        score += <span class="text-emerald-400">25</span>
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"📦 You found supplies!"</span>)
+
+    <span class="text-purple-400">elif</span> choice == <span class="text-amber-300">"3"</span>:
+        <span class="text-purple-400">if</span> food &gt; <span class="text-emerald-400">0</span> <span class="text-purple-400">and</span> water &gt; <span class="text-emerald-400">0</span>:
+            food -= <span class="text-emerald-400">1</span>
+            water -= <span class="text-emerald-400">1</span>
+            health = <span class="text-sky-400">min</span>(<span class="text-emerald-400">100</span>, health + <span class="text-emerald-400">25</span>)
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"You recovered 25 health!"</span>)
+        <span class="text-purple-400">else</span>:
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"You need food and water!"</span>)
+
+    <span class="text-purple-400">elif</span> choice == <span class="text-amber-300">"4"</span>:
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"You ran away!"</span>)
+        <span class="text-purple-400">if</span> random.random() &lt; <span class="text-emerald-400">0.6</span>:
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"You escaped safely!"</span>)
+        <span class="text-purple-400">else</span>:
+            damage = random.randint(<span class="text-emerald-400">5</span>, <span class="text-emerald-400">20</span>)
+            health -= damage
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"A zombie attacked you!"</span>)
+            <span class="text-sky-400">print</span>(<span class="text-amber-300">"Damage:"</span>, damage)
+
+    <span class="text-purple-400">elif</span> choice == <span class="text-amber-300">"5"</span>:
+        health = <span class="text-sky-400">min</span>(<span class="text-emerald-400">100</span>, health + <span class="text-emerald-400">10</span>)
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"You rested and recovered 10 health."</span>)
+
+    <span class="text-purple-400">else</span>:
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"Invalid choice!"</span>)
+
+    <span class="text-purple-400">if</span> zombies &gt; <span class="text-emerald-400">0</span> <span class="text-purple-400">and</span> health &gt; <span class="text-emerald-400">0</span>:
+        damage = random.randint(<span class="text-emerald-400">5</span>, <span class="text-emerald-400">20</span>)
+        health -= damage
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"\n🧟 Zombies attacked you!"</span>)
+        <span class="text-sky-400">print</span>(<span class="text-amber-300">"You lost"</span>, damage, <span class="text-amber-300">"health!"</span>)
+
+    day += <span class="text-emerald-400">1</span>
+
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"\n================================"</span>)
+
+<span class="text-purple-400">if</span> health &lt;= <span class="text-emerald-400">0</span>:
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"💀 GAME OVER!"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"The zombies got you!"</span>)
+
+<span class="text-purple-400">elif</span> zombies &lt;= <span class="text-emerald-400">0</span>:
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"🏆 YOU KILLED ALL THE ZOMBIES!"</span>)
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"YOU WIN!"</span>)
+
+<span class="text-purple-400">else</span>:
+    <span class="text-sky-400">print</span>(<span class="text-amber-300">"🏆 YOU SURVIVED 10 DAYS!"</span>)
+
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"Final score:"</span>, score)
+<span class="text-sky-400">print</span>(<span class="text-amber-300">"================================"</span>)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer Celebrating Vivan's Achievement -->
+    <footer class="py-12 bg-slate-950 border-t border-slate-800/80 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-2xl mb-4">
+                🎓
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Congratulations, Vivan!</h3>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                Built with creativity, logic, and Python programming skills at <span class="text-emerald-400 font-semibold">Logiscool</span>. Keep coding and creating awesome games!
+            </p>
+            <div class="text-xs font-mono text-slate-600">
+                ZOMBIE APOCALYPSE: HARD MODE • Student Showcase Presentation
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript: Live Simulator & Clipboard Logic -->
+    <script>
+        // Exact Python random.randint(min, max) inclusive equivalent
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Game state variables matching Vivan's Python code
+        let state = {
+            health: 100,
+            ammo: 15,
+            food: 2,
+            water: 2,
+            zombies: 8,
+            day: 1,
+            score: 0,
+            gameOver: false
+        };
+
+        const consoleEl = document.getElementById('console-output');
+
+        function logLine(text, colorClass = 'text-emerald-300') {
+            const line = document.createElement('div');
+            line.className = colorClass;
+            line.textContent = text;
+            consoleEl.appendChild(line);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-day').textContent = state.day > 10 ? '10 / 10' : `${state.day} / 10`;
+            document.getElementById('hud-health').textContent = Math.max(0, state.health);
+            document.getElementById('hud-ammo').textContent = state.ammo;
+            document.getElementById('hud-supplies').textContent = `${state.food} / ${state.water}`;
+            document.getElementById('hud-zombies').textContent = Math.max(0, state.zombies);
+            document.getElementById('hud-score').textContent = state.score;
+
+            const pct = Math.max(0, Math.min(100, state.health));
+            const bar = document.getElementById('health-bar');
+            bar.style.width = pct + '%';
+            if (pct <= 30) {
+                bar.className = 'bg-rose-500 h-full transition-all duration-300';
+            } else if (pct <= 60) {
+                bar.className = 'bg-amber-400 h-full transition-all duration-300';
+            } else {
+                bar.className = 'bg-gradient-to-r from-rose-500 to-emerald-500 h-full transition-all duration-300';
+            }
+        }
+
+        function printDayHeader() {
+            logLine(`========== DAY ${state.day} ==========`, 'text-purple-400 font-bold mt-2');
+            logLine(`❤️ Health: ${state.health} | 🔫 Ammo: ${state.ammo} | 🍖 Food: ${state.food} | 💧 Water: ${state.water} | 🧟 Zombies: ${state.zombies} | ⭐ Score: ${state.score}`, 'text-slate-400 text-xs');
+            logLine('What do you want to do? Choose (1-5)...', 'text-slate-300');
+        }
+
+        function resetGame() {
+            state = {
+                health: 100,
+                ammo: 15,
+                food: 2,
+                water: 2,
+                zombies: 8,
+                day: 1,
+                score: 0,
+                gameOver: false
+            };
+
+            consoleEl.innerHTML = '';
+            document.getElementById('game-over-panel').classList.add('hidden');
+            document.querySelectorAll('.game-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'pointer-events-none');
+            });
+
+            logLine('================================', 'text-emerald-400 font-bold');
+            logLine('    ZOMBIE APOCALYPSE', 'text-emerald-400 font-bold');
+            logLine('         HARD MODE', 'text-amber-400 font-bold');
+            logLine('================================', 'text-emerald-400 font-bold');
+
+            updateHUD();
+            printDayHeader();
+        }
+
+        function takeTurn(choice) {
+            if (state.gameOver) return;
+
+            logLine(`> Choose (1-5): ${choice}`, 'text-white font-bold');
+
+            // Exact replication of Vivan's if / elif / else structure
+            if (choice === 1) {
+                if (state.ammo > 0) {
+                    state.ammo -= 1;
+                    if (Math.random() < 0.8) {
+                        state.zombies -= 1;
+                        state.score += 100;
+                        logLine('💥 You killed a zombie!', 'text-emerald-400 font-semibold');
+                    } else {
+                        logLine('You missed!', 'text-amber-300');
+                    }
+                } else {
+                    logLine('You have no bullets!', 'text-rose-400');
+                }
+            } else if (choice === 2) {
+                const foundAmmo = randInt(1, 4);
+                const foundFood = randInt(0, 2);
+                const foundWater = randInt(0, 2);
+                state.ammo += foundAmmo;
+                state.food += foundFood;
+                state.water += foundWater;
+                state.score += 25;
+                logLine(`📦 You found supplies! (+${foundAmmo} ammo, +${foundFood} food, +${foundWater} water)`, 'text-amber-300 font-semibold');
+            } else if (choice === 3) {
+                if (state.food > 0 && state.water > 0) {
+                    state.food -= 1;
+                    state.water -= 1;
+                    state.health = Math.min(100, state.health + 25);
+                    logLine('You recovered 25 health!', 'text-sky-400 font-semibold');
+                } else {
+                    logLine('You need food and water!', 'text-rose-400');
+                }
+            } else if (choice === 4) {
+                logLine('You ran away!', 'text-slate-200');
+                if (Math.random() < 0.6) {
+                    logLine('You escaped safely!', 'text-emerald-400');
+                } else {
+                    const damage = randInt(5, 20);
+                    state.health -= damage;
+                    logLine('A zombie attacked you!', 'text-rose-400 font-semibold');
+                    logLine(`Damage: ${damage}`, 'text-rose-400');
+                }
+            } else if (choice === 5) {
+                state.health = Math.min(100, state.health + 10);
+                logLine('You rested and recovered 10 health.', 'text-purple-300 font-semibold');
+            }
+
+            // End of day zombie attack
+            if (state.zombies > 0 && state.health > 0) {
+                const damage = randInt(5, 20);
+                state.health -= damage;
+                logLine('🧟 Zombies attacked you!', 'text-rose-400 mt-1');
+                logLine(`You lost ${damage} health!`, 'text-rose-400 font-semibold');
+            }
+
+            state.day += 1;
+            updateHUD();
+
+            // Check while loop exit condition: while health > 0 and day <= 10 and zombies > 0
+            if (state.health <= 0 || state.day > 10 || state.zombies <= 0) {
+                endGame();
+            } else {
+                printDayHeader();
+            }
+        }
+
+        function endGame() {
+            state.gameOver = true;
+            document.querySelectorAll('.game-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'pointer-events-none');
+            });
+
+            logLine('================================', 'text-slate-400 font-bold mt-2');
+            let summaryText = '';
+
+            if (state.health <= 0) {
+                logLine('💀 GAME OVER!', 'text-rose-500 font-extrabold text-base');
+                logLine('The zombies got you!', 'text-rose-400');
+                summaryText = `💀 Game Over! Final Score: ${state.score}`;
+            } else if (state.zombies <= 0) {
+                logLine('🏆 YOU KILLED ALL THE ZOMBIES!', 'text-emerald-400 font-extrabold text-base');
+                logLine('YOU WIN!', 'text-emerald-400 font-extrabold');
+                summaryText = `🏆 Zombie Slayer Victory! Final Score: ${state.score}`;
+            } else {
+                logLine('🏆 YOU SURVIVED 10 DAYS!', 'text-amber-400 font-extrabold text-base');
+                summaryText = `🎖️ 10-Day Survivor Victory! Final Score: ${state.score}`;
+            }
+
+            logLine(`Final score: ${state.score}`, 'text-yellow-300 font-bold');
+            logLine('================================', 'text-slate-400 font-bold');
+
+            const panel = document.getElementById('game-over-panel');
+            document.getElementById('game-over-summary').textContent = summaryText;
+            panel.classList.remove('hidden');
+        }
+
+        // Copy Python code using execCommand fallback for reliable iFrame support
+        function copyPythonCode() {
+            const rawCode = document.getElementById('python-source').innerText;
+            const textArea = document.createElement('textarea');
+            textArea.value = rawCode;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                const copyText = document.getElementById('copy-text');
+                const copyIcon = document.getElementById('copy-icon');
+                copyText.textContent = 'Copied!';
+                copyIcon.textContent = '✅';
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Python Code';
+                    copyIcon.textContent = '📋';
+                }, 2000);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Initialize the simulator on page load
+        window.addEventListener('DOMContentLoaded', resetGame);
+    </script>
+</body>
+</html>
